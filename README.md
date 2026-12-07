@@ -29,7 +29,7 @@ export const SITE = {
   downloadUrl: "https://drive.usercontent.google.com/download?id=...",
   downloadFolderUrl: "https://drive.google.com/drive/folders/...",
   downloadSize: "71 MB",
-  githubUrl: "#",
+  githubUrl: "https://github.com/muhammadrisqisofyan9-droid/lyricbeam-site",
   version: "1.0.0",
 };
 ```

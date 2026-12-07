@@ -10,6 +10,6 @@ export const SITE = {
   downloadFolderUrl:
     "https://drive.google.com/drive/folders/1wP4OdusZCmzTcPmfk69XsA6dOLIVWiUb",
   downloadSize: "71 MB",
-  githubUrl: "#", // TODO: diisi setelah repo GitHub dibuat
+  githubUrl: "https://github.com/muhammadrisqisofyan9-droid/lyricbeam-site",
   version: "1.0.0",
 } as const;
