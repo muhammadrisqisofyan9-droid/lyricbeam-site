@@ -25,7 +25,7 @@ Semua konfigurasi ada di `lib/site.ts`:
 
 ```ts
 export const SITE = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lyricbeam.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lyricbeam-site.vercel.app",
   downloadUrl: "https://drive.usercontent.google.com/download?id=...",
   downloadFolderUrl: "https://drive.google.com/drive/folders/...",
   downloadSize: "71 MB",
@@ -40,7 +40,7 @@ export const SITE = {
   langsung kena limit kuota Google.
 - `githubUrl` — isi setelah repo GitHub dibuat.
 - `NEXT_PUBLIC_SITE_URL` — set di `.env` / dashboard hosting untuk URL OG image
-  yang benar (default: `https://lyricbeam.app`).
+  yang benar (default: `https://lyricbeam-site.vercel.app`).
 
 Kalau upload ulang file ke Drive, ID file berubah: ambil URL baru dari
 `drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t`
@@ -88,10 +88,15 @@ public/icon.png         # ikon dari app Electron
 
 ## Deploy
 
-Cocok untuk Vercel, Netlify, atau hosting statis apa pun:
+Landing page sudah live di **https://lyricbeam-site.vercel.app** (project Vercel
+`endriszz/lyricbeam-site`).
+
+Untuk deploy manual:
 
 ```bash
 npm run build
+vercel deploy --prod
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` ke domain final supaya metadata OG benar.
+Set `NEXT_PUBLIC_SITE_URL` ke domain final supaya metadata OG, canonical, dan
+sitemap benar.
