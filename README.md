@@ -1,4 +1,4 @@
-# Lyricbeam — landing page
+﻿# Lyricbeam â€” landing page
 
 Landing page untuk Lyricbeam, overlay lirik sinkron untuk Windows. Dibuat dengan
 Next.js (App Router), TypeScript, dan Tailwind CSS v4.
@@ -25,7 +25,7 @@ Semua konfigurasi ada di `lib/site.ts`:
 
 ```ts
 export const SITE = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lyricbeam-site.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lyricbeam.vercel.app",
   downloadUrl: "https://drive.usercontent.google.com/download?id=...",
   downloadFolderUrl: "https://drive.google.com/drive/folders/...",
   downloadSize: "71 MB",
@@ -34,13 +34,13 @@ export const SITE = {
 };
 ```
 
-- `downloadUrl` — file portable `.exe` di Google Drive. Semua tombol Download
+- `downloadUrl` â€” file portable `.exe` di Google Drive. Semua tombol Download
   memakai link ini.
-- `downloadFolderUrl` — folder Drive (mirror/manual), dipakai kalau link
+- `downloadFolderUrl` â€” folder Drive (mirror/manual), dipakai kalau link
   langsung kena limit kuota Google.
-- `githubUrl` — link repo GitHub.
-- `NEXT_PUBLIC_SITE_URL` — set di `.env` / dashboard hosting untuk URL OG image
-  yang benar (default: `https://lyricbeam-site.vercel.app`).
+- `githubUrl` â€” link repo GitHub.
+- `NEXT_PUBLIC_SITE_URL` â€” set di `.env` / dashboard hosting untuk URL OG image
+  yang benar (default: `https://lyricbeam.vercel.app`).
 
 Kalau upload ulang file ke Drive, ID file berubah: ambil URL baru dari
 `drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t`
@@ -107,11 +107,11 @@ public/icon.png         # ikon dari app Electron
 - Mode Kinetic di port langsung dari `renderer/app.js` + `renderer/style.css`
   app Electron (layout acak, ukuran s/m/b/x, rotasi, dan animasi masuk).
 - Semua animasi menghormati `prefers-reduced-motion`.
-- Tanpa database, tanpa API route — halaman sepenuhnya statis.
+- Tanpa database, tanpa API route â€” halaman sepenuhnya statis.
 
 ## Deploy
 
-Landing page sudah live di **https://lyricbeam-site.vercel.app** (project Vercel
+Landing page sudah live di **https://lyricbeam.vercel.app** (project Vercel
 `endriszz/lyricbeam-site`).
 
 Untuk deploy manual:
