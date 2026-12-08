@@ -16,6 +16,8 @@ export function DownloadButton({
   return (
     <a
       href={SITE.downloadUrl}
+      target="_blank"
+      rel="noreferrer"
       className={cn(
         "group inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
         variant === "solid"
