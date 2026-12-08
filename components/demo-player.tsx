@@ -1,43 +1,122 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { MousePointerClick, Pause, Play, RefreshCw } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  MousePointerClick,
+  Music2,
+  Pause,
+  Play,
+  RefreshCw,
+} from "lucide-react";
+import { DEMO_TRACK, findLyricIndex } from "@/lib/demo-track";
 import { MockWindow } from "@/components/mock-window";
 import type { Anim } from "@/components/lyric-stage";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 
+const LINES = DEMO_TRACK.lyrics.map((line) => line.text);
+
 function formatOffset(offset: number) {
   return `${offset >= 0 ? "+" : ""}${offset.toFixed(1)}s`;
 }
 
+function formatTime(seconds: number) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.floor(seconds % 60);
+  return `${minutes}:${String(rest).padStart(2, "0")}`;
+}
+
 export function DemoPlayer() {
   const { t } = useLanguage();
-  const lines = t.demo.lyrics;
-  const total = lines.length;
+
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const offsetRef = useRef(0);
 
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [anim, setAnim] = useState<Anim>("scroll3d");
   const [offset, setOffset] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState<number>(DEMO_TRACK.startAt);
+  const [duration, setDuration] = useState<number>(DEMO_TRACK.duration);
 
   useEffect(() => {
     if (!playing) return;
-    const id = window.setInterval(() => {
-      setIndex((current) => (current + 1) % total);
-    }, 2600);
-    return () => window.clearInterval(id);
-  }, [playing, total]);
 
-  function step(direction: 1 | -1) {
-    setIndex((current) => (current + direction + total) % total);
-    setOffset((current) => current + direction * 0.5);
+    let raf = 0;
+    let last = 0;
+
+    const tick = (now: number) => {
+      const audio = audioRef.current;
+      if (audio) {
+        if (now - last > 80) {
+          last = now;
+          setTime(audio.currentTime);
+          setIndex(
+            findLyricIndex(DEMO_TRACK.lyrics, audio.currentTime + offsetRef.current),
+          );
+        }
+        if (audio.ended) {
+          setPlaying(false);
+          return;
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+
+  async function togglePlay() {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    if (audio.ended || audio.currentTime < 0.2) {
+      audio.currentTime = DEMO_TRACK.startAt;
+    }
+
+    try {
+      await audio.play();
+    } catch {
+      // Browser bisa nolak play; state tetap mengikuti event audio.
+    }
+  }
+
+  function seekTo(next: number) {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const max = Number.isFinite(audio.duration) ? audio.duration : duration;
+    const clamped = Math.min(Math.max(next, 0), max);
+    audio.currentTime = clamped;
+    setTime(clamped);
+    setIndex(findLyricIndex(DEMO_TRACK.lyrics, clamped + offsetRef.current));
+  }
+
+  function shiftOffset(delta: number) {
+    const next = offset + delta;
+    setOffset(next);
+    offsetRef.current = next;
+
+    const audio = audioRef.current;
+    const at = audio?.currentTime ?? time;
+    setIndex(findLyricIndex(DEMO_TRACK.lyrics, at + next));
   }
 
   function reset() {
-    setIndex(0);
     setOffset(0);
-    setPlaying(true);
+    offsetRef.current = 0;
+    seekTo(DEMO_TRACK.startAt);
+  }
+
+  function jumpToLine(next: number) {
+    seekTo(DEMO_TRACK.lyrics[next].t - offsetRef.current + 0.01);
   }
 
   const animations: { key: Anim; label: string }[] = [
@@ -46,45 +125,96 @@ export function DemoPlayer() {
     { key: "kinetic", label: t.demo.anims.kinetic },
   ];
 
+  const progress = duration > 0 ? Math.min(100, (time / duration) * 100) : 0;
+
   return (
     <div className="rounded-[30px] border border-line bg-white p-3 shadow-[0_30px_70px_-40px_rgba(13,17,23,.35)] sm:p-5">
+      <audio
+        ref={audioRef}
+        src={DEMO_TRACK.src}
+        preload="metadata"
+        onLoadedMetadata={(event) => {
+          const value = event.currentTarget.duration;
+          if (Number.isFinite(value) && value > 0) setDuration(value);
+        }}
+        onTimeUpdate={(event) => {
+          const audio = event.currentTarget;
+          setTime(audio.currentTime);
+          setIndex(
+            findLyricIndex(DEMO_TRACK.lyrics, audio.currentTime + offsetRef.current),
+          );
+        }}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={(event) => {
+          setPlaying(false);
+          setTime(event.currentTarget.duration);
+        }}
+      />
+
       <MockWindow
-        lines={lines}
+        lines={LINES}
         index={index}
         anim={anim}
-        track={t.demo.track}
-        artist={t.demo.artist}
+        active={playing}
+        track={DEMO_TRACK.title}
+        artist={DEMO_TRACK.artist}
         offsetLabel={formatOffset(offset)}
-        onSeek={(next) => setIndex(next)}
+        onSeek={jumpToLine}
         className="aspect-[4/3] w-full sm:aspect-[16/9]"
       />
 
       <div className="mt-4 flex flex-col gap-4 px-1 pb-1 sm:mt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative size-10 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-[#7c9dff] via-[#2f6bff] to-[#7c5cff] shadow-inner">
-              <span className="absolute inset-0 grid place-items-center text-[10px] font-bold uppercase tracking-widest text-white/90">
-                NH
-              </span>
+            <div className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-[#7c9dff] via-[#2f6bff] to-[#7c5cff] shadow-inner">
+              <Music2 className="size-4 text-white/90" aria-hidden />
             </div>
             <div className="min-w-0">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
                 {t.demo.nowPlaying}
               </p>
               <p className="truncate text-sm font-semibold text-ink">
-                {t.demo.track}
+                {DEMO_TRACK.title}
                 <span className="mx-1.5 font-normal text-muted">·</span>
-                <span className="font-normal text-muted">{t.demo.artist}</span>
+                <span className="font-normal text-muted">{DEMO_TRACK.artist}</span>
               </p>
             </div>
           </div>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
             <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+              {playing && (
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+              )}
+              <span
+                className={cn(
+                  "relative inline-flex size-1.5 rounded-full",
+                  playing ? "bg-emerald-500" : "bg-muted/50",
+                )}
+              />
             </span>
-            {t.demo.liveBadge}
+            {playing ? t.demo.liveBadge : t.demo.pausedBadge}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="w-9 shrink-0 text-right text-[11px] font-semibold tabular-nums text-muted">
+            {formatTime(time)}
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={duration || DEMO_TRACK.duration}
+            step={0.1}
+            value={Math.min(time, duration || DEMO_TRACK.duration)}
+            onChange={(event) => seekTo(Number(event.target.value))}
+            aria-label={t.demo.seek}
+            className="player-range h-4 w-full flex-1"
+            style={{ "--progress": `${progress}%` } as CSSProperties}
+          />
+          <span className="w-9 shrink-0 text-[11px] font-semibold tabular-nums text-muted">
+            {formatTime(duration)}
           </span>
         </div>
 
@@ -115,8 +245,8 @@ export function DemoPlayer() {
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => step(-1)}
-              aria-label={`${t.demo.slower} (${t.demo.animation})`}
+              onClick={() => shiftOffset(-0.5)}
+              aria-label={t.demo.slower}
               className="control-btn"
             >
               {t.demo.slower}
@@ -124,7 +254,7 @@ export function DemoPlayer() {
 
             <button
               type="button"
-              onClick={() => setPlaying((current) => !current)}
+              onClick={togglePlay}
               aria-label={playing ? t.demo.pause : t.demo.play}
               className="inline-flex size-9 items-center justify-center rounded-full bg-ink text-white transition hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
@@ -137,8 +267,8 @@ export function DemoPlayer() {
 
             <button
               type="button"
-              onClick={() => step(1)}
-              aria-label={`${t.demo.faster} (${t.demo.animation})`}
+              onClick={() => shiftOffset(0.5)}
+              aria-label={t.demo.faster}
               className="control-btn"
             >
               {t.demo.faster}
@@ -163,6 +293,11 @@ export function DemoPlayer() {
         <p className="flex items-start gap-2 text-xs leading-relaxed text-muted">
           <MousePointerClick className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           {t.demo.hint}
+        </p>
+
+        <p className="flex items-start gap-2 text-[11px] leading-relaxed text-muted/90">
+          <Music2 className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          {t.demo.audioNote}
         </p>
       </div>
     </div>

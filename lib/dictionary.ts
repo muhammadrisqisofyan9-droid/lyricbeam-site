@@ -86,7 +86,10 @@ export type Dictionary = {
     reset: string;
     resetHint: string;
     liveBadge: string;
+    pausedBadge: string;
     hint: string;
+    seek: string;
+    audioNote: string;
     lyrics: string[];
   };
   steps: {
@@ -202,7 +205,7 @@ const id: Dictionary = {
   demo: {
     eyebrow: "Coba langsung",
     title: "Ini yang bakal lu lihat di layar.",
-    lead: "Ganti animasi, mainkan, dan resync seperti di app aslinya. Semua berjalan di browser ini.",
+    lead: "Pencet play, dengar lagu asli, dan lihat liriknya ngikutin. Ganti animasi atau geser offset kayak di app aslinya.",
     nowPlaying: "Sedang diputar",
     track: "Neon Hours",
     artist: "Demo Session",
@@ -217,9 +220,13 @@ const id: Dictionary = {
     slower: "−0.5s",
     faster: "+0.5s",
     reset: "Resync",
-    resetHint: "Reset offset & mulai dari baris pertama",
+    resetHint: "Reset offset & mulai dari awal lirik",
     liveBadge: "Live sync",
-    hint: "Klik baris lirik buat lompat ke baris itu — sama kayak di app.",
+    pausedBadge: "Paused",
+    hint: "Klik baris lirik buat lompat ke bagian itu — sama kayak di app.",
+    seek: "Geser waktu lagu",
+    audioNote:
+      "Lagu demo: “End of Beginning” — Djo. Lirik tersinkron dari LRCLIB.",
     lyrics: [
       "Lampu kota mulai redup",
       "Kita masih di sini",
@@ -395,7 +402,7 @@ const en: Dictionary = {
   demo: {
     eyebrow: "Try it now",
     title: "This is what you'll see on screen.",
-    lead: "Switch animations, play, and resync just like the real app. Everything runs in this browser.",
+    lead: "Hit play, hear the real track, and watch the lyrics follow. Switch animations or nudge the offset just like the app.",
     nowPlaying: "Now playing",
     track: "Neon Hours",
     artist: "Demo Session",
@@ -410,9 +417,13 @@ const en: Dictionary = {
     slower: "−0.5s",
     faster: "+0.5s",
     reset: "Resync",
-    resetHint: "Reset the offset and start from the first line",
+    resetHint: "Reset the offset and jump back to the first line",
     liveBadge: "Live sync",
-    hint: "Click a lyric line to jump to it — just like in the app.",
+    pausedBadge: "Paused",
+    hint: "Click a lyric line to jump to that part — just like in the app.",
+    seek: "Seek through the track",
+    audioNote:
+      "Demo track: “End of Beginning” — Djo. Synced lyrics from LRCLIB.",
     lyrics: [
       "City lights are fading slow",
       "We are still right here",

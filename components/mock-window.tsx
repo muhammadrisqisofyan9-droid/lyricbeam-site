@@ -20,6 +20,7 @@ type MockWindowProps = {
   anim: Anim;
   track: string;
   artist: string;
+  active?: boolean;
   onSeek?: (index: number) => void;
   offsetLabel?: string;
   className?: string;
@@ -31,6 +32,7 @@ export function MockWindow({
   anim,
   track,
   artist,
+  active = true,
   onSeek,
   offsetLabel = "+0.0s",
   className,
@@ -127,7 +129,10 @@ export function MockWindow({
 
           {/* Now playing strip */}
           <div className="flex shrink-0 items-center gap-2 border-t border-white/[0.06] bg-black/20 px-3 py-2">
-            <span className="eq flex h-3 items-end gap-[2px]" aria-hidden>
+            <span
+              className={cn("eq flex h-3 items-end gap-[2px]", !active && "eq-paused")}
+              aria-hidden
+            >
               <span />
               <span />
               <span />

@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { KineticLyrics } from "@/components/kinetic-lyrics";
 import { cn } from "@/lib/utils";
 
 export type Anim = "scroll3d" | "fade" | "kinetic";
@@ -33,24 +34,11 @@ export function LyricStage({
   }
 
   if (anim === "kinetic") {
-    const words = active.split(" ");
-    const previous = lines[(index - 1 + lines.length) % lines.length];
-
     return (
       <div className={cn("lyric-stage", className)}>
-        <p key={`ghost-${index}`} className="kinetic-ghost" aria-hidden>
-          {previous}
-        </p>
-        <p key={index} className="kinetic-line">
-          {words.map((word, i) => (
-            <span
-              key={`${word}-${i}`}
-              className={cn("kinetic-word", i === words.length - 1 && "kinetic-accent")}
-              style={{ animationDelay: `${i * 70}ms` }}
-            >
-              {word}
-            </span>
-          ))}
+        <KineticLyrics lines={lines} index={index} />
+        <p className="sr-only" aria-live="polite">
+          {active}
         </p>
       </div>
     );

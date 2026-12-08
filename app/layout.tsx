@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f7f8fc",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,7 +64,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${inter.variable} ${bebas.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-white font-sans text-ink">
+      <body className="min-h-full font-sans text-ink">
+        <div aria-hidden className="page-texture" />
         <script
           dangerouslySetInnerHTML={{
             __html: 'document.documentElement.dataset.js="true";',

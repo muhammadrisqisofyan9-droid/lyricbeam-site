@@ -38,13 +38,31 @@ export const SITE = {
   memakai link ini.
 - `downloadFolderUrl` — folder Drive (mirror/manual), dipakai kalau link
   langsung kena limit kuota Google.
-- `githubUrl` — isi setelah repo GitHub dibuat.
+- `githubUrl` — link repo GitHub.
 - `NEXT_PUBLIC_SITE_URL` — set di `.env` / dashboard hosting untuk URL OG image
   yang benar (default: `https://lyricbeam-site.vercel.app`).
 
 Kalau upload ulang file ke Drive, ID file berubah: ambil URL baru dari
 `drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t`
 lalu ganti `downloadUrl`.
+
+## Demo audio
+
+Section "Coba langsung" memutar lagu asli dan menyinkronkan liriknya:
+
+- Audio: `public/audio/end-of-beginning.mp3`
+- Metadata + timestamp lirik: `lib/demo-track.ts`
+- Lirik tersinkron diambil dari [LRCLIB](https://lrclib.net) (sumber yang sama
+  dipakai app), lalu disimpan lokal supaya tidak ada request saat runtime.
+
+Mau ganti lagu?
+
+1. Taruh file audionya di `public/audio/`.
+2. Update `DEMO_TRACK` (`src`, `title`, `artist`, `duration`, `startAt`).
+3. Ganti array `lyrics` dengan timestamp `{ t: detik, text: "..." }`.
+
+Pastikan kamu punya izin untuk mempublikasikan file audio yang dipakai di
+website publik.
 
 ## Bahasa
 
@@ -70,11 +88,14 @@ components/
   shortcuts, faq, cta, footer
   mock-window.tsx       # mockup desktop + overlay lirik
   lyric-stage.tsx       # animasi 3D Scroll / Fade / Kinetic
-  demo-player.tsx       # kontrol demo interaktif
+  kinetic-lyrics.tsx    # port mode Kinetic dari app Electron
+  demo-player.tsx       # player audio + kontrol demo interaktif
   hero-player.tsx       # lirik hero yang jalan otomatis
 lib/
+  demo-track.ts         # audio demo + timestamp lirik
   dictionary.ts         # copy ID + EN
   site.ts               # link download & GitHub
+public/audio/           # file lagu demo
 public/icon.png         # ikon dari app Electron
 ```
 
@@ -82,7 +103,9 @@ public/icon.png         # ikon dari app Electron
 
 - Palet light: latar putih / `#f6f8fc`, ink `#0d1117`, accent `#2f6bff`.
 - Font: Inter (UI) dan Bebas Neue (animasi Kinetic), via `next/font`.
-- Demo lirik memakai lirik original, bukan lirik lagu asli.
+- Background memakai grain + dot grid tipis supaya putihnya tidak polos.
+- Mode Kinetic di port langsung dari `renderer/app.js` + `renderer/style.css`
+  app Electron (layout acak, ukuran s/m/b/x, rotasi, dan animasi masuk).
 - Semua animasi menghormati `prefers-reduced-motion`.
 - Tanpa database, tanpa API route — halaman sepenuhnya statis.
 
