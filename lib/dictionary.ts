@@ -222,7 +222,7 @@ const id: Dictionary = {
     reset: "Resync",
     resetHint: "Reset offset & mulai dari awal lirik",
     liveBadge: "Live sync",
-    pausedBadge: "Paused",
+    pausedBadge: "Jeda",
     hint: "Klik baris lirik buat lompat ke bagian itu — sama kayak di app.",
     seek: "Geser waktu lagu",
     audioNote:
