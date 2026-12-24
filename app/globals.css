@@ -1362,7 +1362,8 @@ html[data-js="true"] .reveal:not(.is-visible) {
 /* ===== Tema Pop Sticker ===== */
 .ps-wrap {
   position: relative;
-  max-width: 82%;
+  /* Sisakan ruang kiri-kanan untuk stiker DUAR! & awan, terutama di layar sempit. */
+  max-width: min(82%, calc(100% - 76px));
   animation: psIn 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
 .motionfx.theme-popsticker .fx-line {
@@ -1432,7 +1433,7 @@ html[data-js="true"] .reveal:not(.is-visible) {
 
 @media (max-width: 640px) {
   .ps-wrap .ps-burst {
-    left: -22px;
+    left: -36px;
     width: 44px;
     height: 44px;
     font-size: 10px;

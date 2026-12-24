@@ -302,7 +302,11 @@ export function MotionFxLyrics({
         (built.theme === "popsticker" ? Math.min(70, box.clientHeight * 0.4) : 0);
       if (!width || height <= 0) return;
 
-      const maxWidth = built.pop ? width * 0.82 : width;
+      // Cocokkan dengan max-width `.ps-wrap` di CSS: 82% atau minimal 76px
+      // lebih sempit dari kotak supaya stiker kiri/kanan tidak terpotong.
+      const maxWidth = built.pop
+        ? Math.min(width * 0.82, width - 76)
+        : width;
       const computed = parseFloat(getComputedStyle(line).fontSize);
       if (!computed) return;
 
