@@ -2,14 +2,23 @@
 
 import type { CSSProperties } from "react";
 import { KineticLyrics } from "@/components/kinetic-lyrics";
+import {
+  MotionFxLyrics,
+  type FxEffect,
+  type FxLayout,
+  type FxTheme,
+} from "@/components/motion-fx-lyrics";
 import { cn } from "@/lib/utils";
 
-export type Anim = "scroll3d" | "fade" | "kinetic";
+export type Anim = "scroll3d" | "fade" | "kinetic" | "motionfx";
 
 type LyricStageProps = {
   lines: string[];
   index: number;
   anim: Anim;
+  fx?: FxEffect;
+  fxLayout?: FxLayout;
+  fxTheme?: FxTheme;
   onSeek?: (index: number) => void;
   className?: string;
 };
@@ -18,6 +27,9 @@ export function LyricStage({
   lines,
   index,
   anim,
+  fx = "random",
+  fxLayout = "poster",
+  fxTheme = "off",
   onSeek,
   className,
 }: LyricStageProps) {
@@ -27,6 +39,23 @@ export function LyricStage({
     return (
       <div className={cn("lyric-stage", className)}>
         <p key={index} className="lyric-fade">
+          {active}
+        </p>
+      </div>
+    );
+  }
+
+  if (anim === "motionfx") {
+    return (
+      <div className={cn("lyric-stage", className)}>
+        <MotionFxLyrics
+          lines={lines}
+          index={index}
+          fx={fx}
+          fxLayout={fxLayout}
+          fxTheme={fxTheme}
+        />
+        <p className="sr-only" aria-live="polite">
           {active}
         </p>
       </div>

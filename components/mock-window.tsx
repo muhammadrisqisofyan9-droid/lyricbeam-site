@@ -12,12 +12,16 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { LyricStage, type Anim } from "@/components/lyric-stage";
+import type { FxEffect, FxLayout, FxTheme } from "@/components/motion-fx-lyrics";
 import { cn } from "@/lib/utils";
 
 type MockWindowProps = {
   lines: string[];
   index: number;
   anim: Anim;
+  fx?: FxEffect;
+  fxLayout?: FxLayout;
+  fxTheme?: FxTheme;
   track: string;
   artist: string;
   active?: boolean;
@@ -30,6 +34,9 @@ export function MockWindow({
   lines,
   index,
   anim,
+  fx,
+  fxLayout,
+  fxTheme,
   track,
   artist,
   active = true,
@@ -122,6 +129,9 @@ export function MockWindow({
               lines={lines}
               index={index}
               anim={anim}
+              fx={fx}
+              fxLayout={fxLayout}
+              fxTheme={fxTheme}
               onSeek={onSeek}
               className="h-full"
             />

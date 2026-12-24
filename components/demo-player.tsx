@@ -11,6 +11,14 @@ import {
 import { DEMO_TRACK, findLyricIndex } from "@/lib/demo-track";
 import { MockWindow } from "@/components/mock-window";
 import type { Anim } from "@/components/lyric-stage";
+import {
+  FX_EFFECT_OPTIONS,
+  FX_LAYOUT_OPTIONS,
+  FX_THEME_OPTIONS,
+  type FxEffect,
+  type FxLayout,
+  type FxTheme,
+} from "@/components/motion-fx-lyrics";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +43,9 @@ export function DemoPlayer() {
 
   const [index, setIndex] = useState(0);
   const [anim, setAnim] = useState<Anim>("scroll3d");
+  const [fx, setFx] = useState<FxEffect>("random");
+  const [fxLayout, setFxLayout] = useState<FxLayout>("poster");
+  const [fxTheme, setFxTheme] = useState<FxTheme>("off");
   const [offset, setOffset] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState<number>(DEMO_TRACK.startAt);
@@ -123,6 +134,7 @@ export function DemoPlayer() {
     { key: "scroll3d", label: t.demo.anims.scroll3d },
     { key: "fade", label: t.demo.anims.fade },
     { key: "kinetic", label: t.demo.anims.kinetic },
+    { key: "motionfx", label: t.demo.anims.motionfx },
   ];
 
   const progress = duration > 0 ? Math.min(100, (time / duration) * 100) : 0;
@@ -156,6 +168,9 @@ export function DemoPlayer() {
         lines={LINES}
         index={index}
         anim={anim}
+        fx={fx}
+        fxLayout={fxLayout}
+        fxTheme={fxTheme}
         active={playing}
         track={DEMO_TRACK.title}
         artist={DEMO_TRACK.artist}
@@ -218,11 +233,11 @@ export function DemoPlayer() {
           </span>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
           <div
             role="group"
             aria-label={t.demo.animation}
-            className="flex items-center rounded-full border border-line bg-surface p-0.5"
+            className="flex max-w-full items-center rounded-full border border-line bg-surface p-0.5"
           >
             {animations.map((item) => (
               <button
@@ -231,7 +246,7 @@ export function DemoPlayer() {
                 onClick={() => setAnim(item.key)}
                 aria-pressed={anim === item.key}
                 className={cn(
-                  "rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors sm:text-xs",
+                  "shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs",
                   anim === item.key
                     ? "bg-white text-ink shadow-sm ring-1 ring-line"
                     : "text-muted hover:text-ink",
@@ -242,7 +257,7 @@ export function DemoPlayer() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="ml-auto flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => shiftOffset(-0.5)}
@@ -289,6 +304,63 @@ export function DemoPlayer() {
             </span>
           </div>
         </div>
+
+        {anim === "motionfx" && (
+          <div className="grid gap-2.5 rounded-2xl border border-line bg-surface p-3 sm:grid-cols-3">
+            <label className="flex flex-col gap-1">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                {t.demo.fxLabel}
+              </span>
+              <select
+                value={fx}
+                onChange={(event) => setFx(event.target.value as FxEffect)}
+                className="demo-select"
+              >
+                {FX_EFFECT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                {t.demo.fxLayoutLabel}
+              </span>
+              <select
+                value={fxLayout}
+                onChange={(event) =>
+                  setFxLayout(event.target.value as FxLayout)
+                }
+                className="demo-select"
+              >
+                {FX_LAYOUT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                {t.demo.fxThemeLabel}
+              </span>
+              <select
+                value={fxTheme}
+                onChange={(event) => setFxTheme(event.target.value as FxTheme)}
+                className="demo-select"
+              >
+                {FX_THEME_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
 
         <p className="flex items-start gap-2 text-xs leading-relaxed text-muted">
           <MousePointerClick className="mt-0.5 size-3.5 shrink-0" aria-hidden />

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Inter } from "next/font/google";
+import { Bangers, Bebas_Neue, Inter } from "next/font/google";
 import { LanguageProvider } from "@/components/language-provider";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -17,11 +17,18 @@ const bebas = Bebas_Neue({
   display: "swap",
 });
 
+const bangers = Bangers({
+  variable: "--font-bangers",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: "Lyricbeam — Lirik sinkron di layar Windows",
   description:
-    "Overlay lirik sinkron untuk Windows. Deteksi lagu otomatis dari Spotify, YouTube, dan browser. Gratis, tanpa akun, langsung jalan.",
+    "Overlay lirik sinkron untuk Windows. Deteksi lagu otomatis dari Spotify, YouTube, dan browser, dengan empat animasi termasuk Motion FX. Gratis, tanpa akun, langsung jalan.",
   applicationName: "Lyricbeam",
   keywords: [
     "lirik",
@@ -39,14 +46,14 @@ export const metadata: Metadata = {
     siteName: "Lyricbeam",
     title: "Lyricbeam — Lirik sinkron di layar Windows",
     description:
-      "Overlay lirik transparan di atas semua aplikasi. Deteksi lagu otomatis, tiga animasi, mode karaoke.",
+      "Overlay lirik transparan di atas semua aplikasi. Deteksi lagu otomatis, empat animasi termasuk Motion FX, mode karaoke.",
     locale: "id_ID",
   },
   twitter: {
     card: "summary_large_image",
     title: "Lyricbeam — Lirik sinkron di layar Windows",
     description:
-      "Overlay lirik transparan di atas semua aplikasi. Deteksi lagu otomatis, tiga animasi, mode karaoke.",
+      "Overlay lirik transparan di atas semua aplikasi. Deteksi lagu otomatis, empat animasi termasuk Motion FX, mode karaoke.",
   },
   category: "technology",
 };
@@ -62,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${inter.variable} ${bebas.variable} h-full antialiased`}
+      className={`${inter.variable} ${bebas.variable} ${bangers.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans text-ink">
         <div aria-hidden className="page-texture" />

@@ -78,7 +78,11 @@ export type Dictionary = {
       scroll3d: string;
       fade: string;
       kinetic: string;
+      motionfx: string;
     };
+    fxLabel: string;
+    fxLayoutLabel: string;
+    fxThemeLabel: string;
     play: string;
     pause: string;
     slower: string;
@@ -137,7 +141,7 @@ const id: Dictionary = {
   meta: {
     title: "Lyricbeam — Lirik sinkron di layar Windows",
     description:
-      "Overlay lirik sinkron untuk Windows. Deteksi lagu otomatis dari Spotify, YouTube, dan browser. Gratis, tanpa akun, langsung jalan.",
+      "Overlay lirik sinkron untuk Windows. Deteksi lagu otomatis dari Spotify, YouTube, dan browser, dengan empat animasi termasuk Motion FX. Gratis, tanpa akun, langsung jalan.",
   },
   nav: {
     features: "Fitur",
@@ -158,7 +162,7 @@ const id: Dictionary = {
     ctaSecondary: "Lihat demo",
     note: "Portable .exe · Gratis · Tanpa akun",
     floatSync: "Sinkron otomatis",
-    floatAnim: "3 animasi",
+    floatAnim: "4 animasi",
     floatKaraoke: "Mode karaoke",
   },
   trust: {
@@ -182,8 +186,8 @@ const id: Dictionary = {
       },
       {
         icon: "wand",
-        title: "Tiga animasi",
-        body: "3D Scroll, Fade, dan Kinetic. Pilih yang paling cocok sama mood lagunya, atau ganti di tengah lagu.",
+        title: "Empat mode animasi",
+        body: "3D Scroll, Fade, Kinetic, dan Motion FX dengan 32 efek, 4 layout, serta tema komik & scrapbook. Ganti kapan aja di tengah lagu.",
       },
       {
         icon: "fullscreen",
@@ -193,7 +197,7 @@ const id: Dictionary = {
       {
         icon: "palette",
         title: "Kustomisasi penuh",
-        body: "Warna, opacity, ukuran, font, alignment, sampai glow. Atur sampai pas di mata dan di layar lu.",
+        body: "Warna, opacity, ukuran, font, alignment, glow, sampai warna acak per baris atau per kata. Atur sampai pas di mata dan di layar lu.",
       },
       {
         icon: "clickthrough",
@@ -205,7 +209,7 @@ const id: Dictionary = {
   demo: {
     eyebrow: "Coba langsung",
     title: "Ini yang bakal lu lihat di layar.",
-    lead: "Pencet play, dengar lagu asli, dan lihat liriknya ngikutin. Ganti animasi atau geser offset kayak di app aslinya.",
+    lead: "Pencet play, dengar lagu asli, dan lihat liriknya ngikutin. Ganti animasi — termasuk Motion FX — atau geser offset kayak di app aslinya.",
     nowPlaying: "Sedang diputar",
     track: "Neon Hours",
     artist: "Demo Session",
@@ -214,7 +218,11 @@ const id: Dictionary = {
       scroll3d: "3D Scroll",
       fade: "Fade",
       kinetic: "Kinetic",
+      motionfx: "Motion FX",
     },
+    fxLabel: "Efek",
+    fxLayoutLabel: "Layout",
+    fxThemeLabel: "Tema",
     play: "Mainkan",
     pause: "Jeda",
     slower: "−0.5s",
@@ -250,7 +258,7 @@ const id: Dictionary = {
       },
       {
         title: "Atur sesuai selera",
-        body: "Geser, resync, ganti animasi, atau masuk mode karaoke. Pengaturan tersimpan otomatis.",
+        body: "Geser, resync, ganti animasi atau tema Motion FX, lalu masuk mode karaoke. Pengaturan tersimpan otomatis.",
       },
     ],
     note: "Butuh Windows 10 atau 11. File portable, jadi nggak ninggalin sisa instalasi.",
@@ -334,7 +342,7 @@ const en: Dictionary = {
   meta: {
     title: "Lyricbeam — Synced lyrics on your Windows screen",
     description:
-      "A synced lyric overlay for Windows. Automatically detects songs from Spotify, YouTube, and browsers. Free, no account, ready to play.",
+      "A synced lyric overlay for Windows. Automatically detects songs from Spotify, YouTube, and browsers, with four animation modes including Motion FX. Free, no account, ready to play.",
   },
   nav: {
     features: "Features",
@@ -355,7 +363,7 @@ const en: Dictionary = {
     ctaSecondary: "See the demo",
     note: "Portable .exe · Free · No account",
     floatSync: "Auto-synced",
-    floatAnim: "3 animations",
+    floatAnim: "4 animations",
     floatKaraoke: "Karaoke mode",
   },
   trust: {
@@ -379,8 +387,8 @@ const en: Dictionary = {
       },
       {
         icon: "wand",
-        title: "Three animations",
-        body: "3D Scroll, Fade, and Kinetic. Pick the one that matches the song, or switch mid-track.",
+        title: "Four animation modes",
+        body: "3D Scroll, Fade, Kinetic, and Motion FX with 32 effects, 4 layouts, plus comic & scrapbook themes. Swap them mid-track.",
       },
       {
         icon: "fullscreen",
@@ -390,7 +398,7 @@ const en: Dictionary = {
       {
         icon: "palette",
         title: "Fully customizable",
-        body: "Colors, opacity, size, font, alignment, glow. Tune it until it looks right on your screen.",
+        body: "Colors, opacity, size, font, alignment, glow, even random colors per line or per word. Tune it until it looks right on your screen.",
       },
       {
         icon: "clickthrough",
@@ -402,7 +410,7 @@ const en: Dictionary = {
   demo: {
     eyebrow: "Try it now",
     title: "This is what you'll see on screen.",
-    lead: "Hit play, hear the real track, and watch the lyrics follow. Switch animations or nudge the offset just like the app.",
+    lead: "Hit play, hear the real track, and watch the lyrics follow. Switch animations — including Motion FX — or nudge the offset just like the app.",
     nowPlaying: "Now playing",
     track: "Neon Hours",
     artist: "Demo Session",
@@ -411,7 +419,11 @@ const en: Dictionary = {
       scroll3d: "3D Scroll",
       fade: "Fade",
       kinetic: "Kinetic",
+      motionfx: "Motion FX",
     },
+    fxLabel: "Effect",
+    fxLayoutLabel: "Layout",
+    fxThemeLabel: "Theme",
     play: "Play",
     pause: "Pause",
     slower: "−0.5s",
@@ -447,7 +459,7 @@ const en: Dictionary = {
       },
       {
         title: "Make it yours",
-        body: "Drag, resync, switch animations, or go karaoke. Your settings are saved automatically.",
+        body: "Drag, resync, switch animations or Motion FX themes, or go karaoke. Your settings are saved automatically.",
       },
     ],
     note: "Requires Windows 10 or 11. It's portable, so it leaves nothing behind.",

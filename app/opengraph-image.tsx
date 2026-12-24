@@ -75,7 +75,7 @@ export default function OpengraphImage() {
             }}
           >
             Overlay lirik sinkron untuk Windows 10 &amp; 11. Deteksi lagu
-            otomatis, tiga animasi, mode karaoke.
+            otomatis, empat animasi termasuk Motion FX, mode karaoke.
           </div>
 
           <div
